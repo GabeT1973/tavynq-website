@@ -34,26 +34,21 @@ function siteMetaPlugin(): Plugin {
         provider: { '@id': `${site.url}/#organization` },
         areaServed: { '@type': 'Country', name: 'United States' },
         audience: { '@type': 'BusinessAudience', name: site.niche.full },
-        // One Offer per plan, priced per month (UN/CEFACT unit code MON).
-        offers: site.pricing.plans.map((plan) => ({
+        // The single plan, priced per month (UN/CEFACT unit code MON).
+        offers: {
           '@type': 'Offer',
-          name: plan.name,
+          name: site.pricing.plan.name,
           url: `${site.url}/#pricing`,
-          price: plan.monthlyPrice,
+          price: site.pricing.plan.monthlyPrice,
           priceCurrency: 'USD',
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
-            price: plan.monthlyPrice,
+            price: site.pricing.plan.monthlyPrice,
             priceCurrency: 'USD',
             referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
           },
-          availability:
-            plan.founding && site.pricing.foundingSpotsFilled
-              ? 'https://schema.org/SoldOut'
-              : plan.founding
-                ? 'https://schema.org/LimitedAvailability'
-                : 'https://schema.org/InStock',
-        })),
+          availability: 'https://schema.org/InStock',
+        },
       },
     ],
   }
