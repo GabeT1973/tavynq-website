@@ -10,8 +10,8 @@ action. Live at https://www.signalfill.com.
 Almost everything you'd want to change lives in **`src/config/site.ts`**:
 
 - niche, offer/headline, hero subhead
-- pricing plans (Founding Partner and Standard monthly rates), the `foundingSpotsFilled` flag,
-  what every plan includes, the tailored-plans note, and the bad-fit window
+- pricing (the single Standard plan's monthly rate), what it includes, the tailored-plans
+  note, and the bad-fit window
 - the "qualified call" definition
 - Calendly URL, YouTube video ID (the video section stays hidden until it is set), contact
   email, public display location (city/region only)

@@ -37,12 +37,11 @@ you're doing in plain English.
   receipt, non-refundable once a period starts.
   No setup fee. Sending domains + inboxes
   included.
-- Pricing: Founding Partner (first 3 MSPs only):
-  $1,000/month, rate locked 12 months while
-  subscribed, in exchange for case study
-  permission (`foundingSpotsFilled` flag in
-  config swaps the badge to "Founding spots
-  filled"). Standard: $2,000/month. Multi-metro,
+- Pricing (changed 2026-11-26): ONE plan,
+  Standard, $2,000/month. No Founding Partner
+  offer, no discounted first-client rate, no
+  rate lock, no case-study-for-discount deal -
+  never write these anywhere. Multi-metro,
   longer terms, or quarterly/annual billing are
   tailored on the strategy call. "Qualified
   call" is defined in writing as what we target;
@@ -175,7 +174,7 @@ it: push an empty commit (`git commit --allow-empty`) to retrigger. This happene
 
 Done:
 - One-page MSP site: hero, problem, Pipeline System (4 steps), How we're different (6),
-  what's included, pricing (Founding Partner + Standard), proof line, FAQ, final CTA.
+  what's included, pricing (now a single Standard plan), proof line, FAQ, final CTA.
 - All editable values in `src/config/site.ts`; `<head>` meta/OG/JSON-LD built from it.
 - Theme follows system + remembers choice. Share image (`scripts/og-image.html`).
 - Logo mark (live 2026-10-04, branch `add-logo-mark`):
@@ -193,7 +192,7 @@ Done:
   by Gabe's decision, animates even with prefers-reduced-motion. Everything else still
   respects reduced motion.
 - Premium polish: three-part sticky header with scrollspy, wordmark sheen, shared
-  section/card styles, glowing Founding Partner card.
+  section/card styles, glowing pricing card.
 - Final section: "What happens after you book" timeline + inline Calendly embed
   (loads on scroll, theme colors on paid plans, falls back to a Book a call link).
 - `/contact` is "Ask a question" (name, work email, website, optional metro, question);
@@ -211,7 +210,7 @@ Done:
 
 Later / optional:
 - `youtubeId` once the VSL is recorded (video section + Watch button appear automatically).
-- Real case studies in `src/components/results-section.tsx` (Founding Partners).
+- Real client results in `src/components/results-section.tsx`, once we have them.
 - Replace `/contact` with a "Free Local Signal Snapshot" form (website + metro) once
   the Signal Scanner is built.
 - Prerender the homepage (React Router framework mode, `ssr: false` + `prerender`) so AI
@@ -537,21 +536,14 @@ Next: merge this same fix onto `new-logo` so it isn't lost when that branch even
 
 # Where we left off (2026-10-11, retainer pricing)
 
-**Pricing model switched from pay-per-call to a flat monthly retainer, on branch
-`retainer-pricing` (pushed, NOT merged - Gabe needs to say go-ahead).** See "The business"
-above for the new terms; every number lives in `src/config/site.ts` (`pricing.plans`,
-`pricing.included`, `pricing.tailoredNote`, `pricing.foundingSpotsFilled`, `initialTermDays`).
+**Pricing model switched from pay-per-call to a flat monthly retainer (merged to `main`).**
+The two-plan setup this section originally described was replaced on 2026-11-26 by a single
+Standard plan - see the next section.
 
-- Pricing cards: big $X/month, founding perk + shared included list, terms line. Founding card
-  is the highlighted one (`highlight: true`). Setting `foundingSpotsFilled: true` swaps its badge
-  for a grey "Founding spots filled" pill, drops the glow, and flips the JSON-LD offer to
-  `SoldOut` (verified both states with screenshots + built HTML).
-- Standard got a note ("Available in any open metro.") so both cards' prices and checklists line
-  up side by side on desktop - without it the Founding card's note line pushed its price lower.
 - Qualified-call box reframed as what we target; the bad-fit rule moved to a footer line: misses
   or flags within 24h are replaced at no extra cost. Kept the `#qualified-call` anchor (FAQ links
   to it).
-- JSON-LD: `Service.offers` = one `Offer` per plan with a `UnitPriceSpecification`
+- JSON-LD: `Service.offers` is an `Offer` with a `UnitPriceSpecification`
   (`referenceQuantity` 1 `MON`), built in `vite.config.ts` from the config.
 - Terms fully rewritten, Privacy updated (both still DRAFT). Terms say replacement is "work to
   book another call", explicitly not a call quota, to stay consistent with No Guarantee. Privacy
@@ -572,3 +564,20 @@ above for the new terms; every number lives in `src/config/site.ts` (`pricing.pl
 
 Lighthouse is available via `npx --no-install lighthouse` (v13.5, set `CHROME_PATH` to Edge).
 In Git Bash, don't pass `/path` style args to node scripts - MSYS rewrites them to Windows paths.
+
+# Where we left off (2026-11-26, single plan)
+
+**Founding Partner offer removed; one plan only: Standard, $2,000/month. On branch
+`single-plan-pricing` (pushed, NOT merged - Gabe approves the Vercel preview first).**
+
+- `src/config/site.ts`: `pricing.plans` array -> a single `pricing.plan` object (`name`, `note`,
+  `monthlyPrice`, `terms`). Removed `foundingSpotsFilled` and the `founding`/`highlight`/`badge`/
+  `perks` fields. `included` and `tailoredNote` unchanged.
+- `pricing-section.tsx`: one full-width (`max-w-4xl`, same as the Tailored + qualified-call boxes
+  below) glowing card. Desktop: two columns - name/note/price/terms left, checklist right, with
+  a divider. Phone: stacked, divider on top of the checklist.
+- JSON-LD `offers` is a single `InStock` Offer. Terms: "Founding Partner rate" clause removed.
+- Kept the general "real results only / no fake case studies" rule and the commented-out
+  `ResultsSection` slot - those are about future proof, not the old offer.
+- Checks: build + lint clean (2 pre-existing warnings), overflow 48/48, pricing screenshotted at
+  1280 and 390 in both themes.
