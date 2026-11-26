@@ -80,15 +80,6 @@ export function Terms() {
             days' written notice. A change applies from your first billing period after the
             notice period ends.
           </li>
-          <li>
-            <strong className={strong}>Founding Partner rate.</strong> The Founding Partner
-            plan is limited to our first three MSP clients and is offered in exchange for
-            permission to publish a case study about your results. Your Founding Partner rate
-            is locked for 12 months from the start of service while your subscription stays
-            active and in good standing. If your subscription ends or lapses, the locked rate
-            ends with it. After the 12-month lock, your rate may change with 30 days' written
-            notice, like any other price change.
-          </li>
         </LegalList>
       </LegalSection>
 

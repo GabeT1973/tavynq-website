@@ -78,7 +78,7 @@ export function Home() {
       <IncludedSection />
       <PricingSection />
       <ProofSection />
-      {/* Real case studies only. Add entries in results-section.tsx, then un-comment:
+      {/* Real client results only. Add entries in results-section.tsx, then un-comment:
       <ResultsSection /> */}
       <Faq />
       <FinalCta />

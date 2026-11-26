@@ -7,64 +7,9 @@ import { SectionHeading } from "@/components/section-heading"
 import { formatUsd, site } from "@/config/site"
 import { cn } from "@/lib/utils"
 
-type Plan = (typeof site.pricing.plans)[number]
-
-// The founding plan stops being promoted once all its spots are taken (config flag).
-function isFilled(plan: Plan) {
-  return plan.founding && site.pricing.foundingSpotsFilled
-}
-
-function PlanBody({ plan }: { plan: Plan }) {
-  const filled = isFilled(plan)
-  const features = [...plan.perks, ...site.pricing.included]
-
-  return (
-    <>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{plan.name}</h3>
-          {plan.note && (
-            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{plan.note}</p>
-          )}
-        </div>
-        {filled ? (
-          <span className="rounded-full border border-black/10 bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-gray-300">
-            Founding spots filled
-          </span>
-        ) : (
-          plan.badge && (
-            <span className="rounded-full bg-gradient-to-r from-blue-600 to-blue-500 px-3 py-1 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_4px_12px_-4px_rgb(37_99_235/0.6)]">
-              {plan.badge}
-            </span>
-          )
-        )}
-      </div>
-      <p className="mt-8 flex items-baseline gap-1.5">
-        <span className="text-5xl font-semibold tracking-tight text-gray-900 tabular-nums dark:text-white">
-          {formatUsd(plan.monthlyPrice)}
-        </span>
-        <span className="text-base text-gray-600 dark:text-gray-400">/month</span>
-      </p>
-      <ul className="mt-6 space-y-3 border-t border-black/[0.06] pt-6 dark:border-white/[0.07]">
-        {features.map((feature) => (
-          <li
-            key={feature}
-            className="flex gap-2.5 text-sm leading-relaxed text-gray-700 dark:text-gray-300"
-          >
-            <Check
-              aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
-            />
-            {feature}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{plan.terms}</p>
-    </>
-  )
-}
-
 export function PricingSection() {
+  const { plan, included } = site.pricing
+
   return (
     <Section id="pricing" labelledBy="pricing-heading">
       <SectionHeading
@@ -74,30 +19,47 @@ export function PricingSection() {
         description={`No setup fee. Start with ${site.initialTermDays} days, then go month-to-month.`}
       />
 
-      <div className="mx-auto mt-12 grid max-w-4xl items-stretch gap-6 md:mt-16 md:grid-cols-2">
-        {site.pricing.plans.map((plan, index) => (
-          <Reveal key={plan.name} delay={index * 100} className="h-full">
-            {plan.highlight && !isFilled(plan) ? (
-              // Highlighted plan: gradient hairline border with a soft blue glow.
-              <div className="h-full rounded-2xl bg-gradient-to-b from-blue-500 via-sky-400/50 to-blue-600/20 p-px shadow-[0_24px_64px_-24px_rgb(37_99_235/0.55)] dark:from-blue-400 dark:via-sky-300/40 dark:to-blue-500/20 dark:shadow-[0_24px_72px_-20px_rgb(59_130_246/0.45)]">
-                <div className="relative h-full overflow-hidden rounded-[calc(1rem-1px)] bg-white p-8 dark:bg-gray-900">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(37_99_235/0.10),transparent)] dark:bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(59_130_246/0.18),transparent)]"
-                  />
-                  <div className="relative">
-                    <PlanBody plan={plan} />
-                  </div>
-                </div>
+      {/* One plan: a single full-width card (same width as the boxes below) with a gradient
+          hairline border and soft blue glow. Two columns from md up, stacked on phones. */}
+      <Reveal className="mx-auto mt-12 max-w-4xl md:mt-16">
+        <div className="rounded-2xl bg-gradient-to-b from-blue-500 via-sky-400/50 to-blue-600/20 p-px shadow-[0_24px_64px_-24px_rgb(37_99_235/0.55)] dark:from-blue-400 dark:via-sky-300/40 dark:to-blue-500/20 dark:shadow-[0_24px_72px_-20px_rgb(59_130_246/0.45)]">
+          <div className="relative overflow-hidden rounded-[calc(1rem-1px)] bg-white p-8 md:p-10 dark:bg-gray-900">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(37_99_235/0.10),transparent)] dark:bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(59_130_246/0.18),transparent)]"
+            />
+            <div className="relative grid gap-8 md:grid-cols-2 md:gap-0">
+              <div className="md:pr-10">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{plan.name}</h3>
+                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{plan.note}</p>
+                <p className="mt-8 flex items-baseline gap-1.5">
+                  <span className="text-5xl font-semibold tracking-tight text-gray-900 tabular-nums dark:text-white">
+                    {formatUsd(plan.monthlyPrice)}
+                  </span>
+                  <span className="text-base text-gray-600 dark:text-gray-400">/month</span>
+                </p>
+                <p className="mt-6 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                  {plan.terms}
+                </p>
               </div>
-            ) : (
-              <div className={cn(cardBase, "h-full p-8")}>
-                <PlanBody plan={plan} />
-              </div>
-            )}
-          </Reveal>
-        ))}
-      </div>
+              <ul className="space-y-3 border-t border-black/[0.06] pt-8 md:border-t-0 md:border-l md:pt-0 md:pl-10 dark:border-white/[0.07]">
+                {included.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex gap-2.5 text-sm leading-relaxed text-gray-700 dark:text-gray-300"
+                  >
+                    <Check
+                      aria-hidden="true"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
+                    />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </Reveal>
 
       <Reveal className="mx-auto mt-6 max-w-4xl">
         <div className={cn(cardBase, "flex gap-4 p-6 md:p-7")}>

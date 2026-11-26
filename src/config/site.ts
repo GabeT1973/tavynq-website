@@ -38,43 +38,21 @@ export const site = {
   initialTermDays,
 
   pricing: {
-    // Flip to true once all 3 Founding Partner spots are taken: that card then shows
-    // "Founding spots filled" instead of its badge, drops its highlight, and its JSON-LD
-    // offer is marked SoldOut.
-    foundingSpotsFilled: false,
-    plans: [
-      {
-        name: "Founding Partner",
-        // Only the founding plan is affected by foundingSpotsFilled.
-        founding: true,
-        // The highlighted plan gets the glowing card.
-        highlight: true,
-        badge: "Limited: 3 spots",
-        note: "For our first 3 MSP clients only.",
-        monthlyPrice: 1000,
-        // Listed first on this card, before the shared `included` list below.
-        perks: ["Rate locked for 12 months while subscribed"],
-        terms: "In exchange for permission to publish a case study about your results.",
-      },
-      {
-        name: "Standard",
-        founding: false,
-        highlight: false,
-        badge: null,
-        note: "Available in any open metro.",
-        monthlyPrice: 2000,
-        perks: [],
-        terms: "Everything included, at one flat monthly rate.",
-      },
-    ],
-    // Shown on every plan card.
+    // The one plan we sell (pricing card + JSON-LD offer).
+    plan: {
+      name: "Standard",
+      note: "Available in any open metro.",
+      monthlyPrice: 2000,
+      terms: "Everything included, at one flat monthly rate.",
+    },
+    // Checklist on the pricing card.
     included: [
       `${initialTermDays}-day initial term, then month-to-month with ${cancellationNoticeDays} days' written notice`,
       "No setup fee",
       "Sending domains and inboxes included",
       "Bad-fit calls and no-shows replaced at no extra cost",
     ],
-    // Shown below the plan cards.
+    // Shown below the pricing card.
     tailoredNote:
       "Covering multiple metros, committing to a longer term, or prefer quarterly or annual billing? We'll tailor your rate on the strategy call.",
   },
