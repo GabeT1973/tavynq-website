@@ -58,8 +58,8 @@ export function Terms() {
         </p>
       </LegalSection>
 
-      {/* TODO(Gabe): fill in site.resultsGuarantee.minMeetings ("[NUMBER]") in
-          src/config/site.ts before merging, and review this section with the rest of the Terms. */}
+      {/* TODO(legal): review this section with the rest of the Terms. The number and other
+          values come from site.resultsGuarantee in src/config/site.ts. */}
       <LegalSection title="Results Guarantee">
         <p>{guaranteeText}</p>
         <LegalList>

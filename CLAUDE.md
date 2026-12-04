@@ -65,7 +65,7 @@ you're doing in plain English.
   extra cost (a replacement, not a call quota).
 - Results guarantee (added 2026-12-03, the ONLY
   results promise): "If we don't book at least
-  [NUMBER] qualified meetings in your first 60
+  3 qualified meetings in your first 60
   days of sending, your next month is free."
   60 days start at the first outreach email
   sent; qualified meeting = decision-maker at an
@@ -78,9 +78,8 @@ you're doing in plain English.
   client. Shown on pricing + both niche pages
   (always with its conditions line) and in the
   Terms. Never call it "risk-free" or "100%
-  guaranteed". Values in site.resultsGuarantee;
-  minMeetings is still "[NUMBER]" - Gabe fills
-  it in before merging.
+  guaranteed". Values in site.resultsGuarantee
+  (minMeetings set to 3 by Gabe on 2026-12-03).
 - Edge: signal-based targeting (public signals
   only, never scan anyone's systems), Bad-Fit
   Replacement (24h to flag a call; flagged calls
@@ -631,7 +630,7 @@ In Git Bash, don't pass `/path` style args to node scripts - MSYS rewrites them 
 
 # Where we left off (2026-12-03, two niches + legal/a11y audit)
 
-**On branch `two-niches-legal-audit` (pushed, NOT merged - Gabe approves the Vercel preview).**
+**Branch `two-niches-legal-audit`, merged to `main` and deployed 2026-12-03.**
 
 Job 1 - second audience (commercial security integrators):
 - Config: `site.niches` (msp, security: nav label, card text, hero, who-for, signals, value
@@ -678,7 +677,8 @@ is document-relative - add `scrollY` after scrolling.
 
 # Where we left off (2026-12-03, navigation pass + results guarantee)
 
-Same branch (`two-niches-legal-audit`), not merged.
+Same branch (`two-niches-legal-audit`). Merged to `main` and deployed 2026-12-03 after Gabe
+approved the preview and set the guarantee minimum to 3.
 - Navigation: anchors clear the sticky header (`scroll-margin-top` 5.5rem; it was 4px under on
   desktop). 44px header buttons below `lg`; header "Book a call" shows from 400px (at 380px it
   wrapped the header to two rows). Desktop "Who we help" also opens on mouse hover (200ms grace

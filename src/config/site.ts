@@ -212,8 +212,8 @@ export const site = {
   // on the site is required: a guarantee's material conditions should sit next to the claim.
   // Never call it "risk-free" or "100% guaranteed".
   resultsGuarantee: {
-    // TODO(Gabe): replace "[NUMBER]" with the real minimum (e.g. 3) before merging.
-    minMeetings: "[NUMBER]",
+    // Minimum qualified meetings in the first `days` of sending (set by Gabe, 2026-12-03).
+    minMeetings: 3,
     // Counted from the date the first outreach email is sent, not the signup date.
     days: 60,
     copyApprovalBusinessDays: 3,
