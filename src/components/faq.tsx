@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react"
+import { Link } from "react-router-dom"
 import { ChevronDown } from "lucide-react"
 import { cardBase } from "@/components/card"
 import { Section } from "@/components/section"
@@ -12,18 +13,35 @@ const linkClasses =
 const faqs: { question: string; answer: ReactNode }[] = [
   {
     question: "How do you find businesses with a reason to talk?",
+    answer: (
+      <>
+        Public records and public signals only. For{" "}
+        <Link to={site.niches.msp.path} className={linkClasses}>
+          MSPs
+        </Link>
+        : new offices, hiring, compliance pressure, and businesses outgrowing their IT. For{" "}
+        <Link to={site.niches.security.path} className={linkClasses}>
+          security integrators
+        </Link>
+        : new commercial construction, tenant build-outs and move-ins, and businesses expanding
+        or adding locations. We never scan, probe, or test anyone's systems.
+      </>
+    ),
+  },
+  {
+    question: "Do you work with both MSPs and security integrators?",
     answer:
-      "Public records and public signals only: things like published email security records, job postings for in-house IT roles, new office announcements, and visible headcount growth. We never scan, probe, or test anyone's systems.",
+      "Yes. Same service, same price, same process. The only differences are the signals we look for and the businesses we email, which we set up around your services and your metro.",
   },
   {
     question: "Do you email from my domain?",
     answer:
-      "No. We send from separate domains and inboxes we set up and warm up for you, so your main domain's reputation is never at risk. You approve every message before it's sent, and if you leave, the domains are yours.",
+      "No. We send from separate domains and inboxes we set up and warm up for you, so your main domain's reputation stays separate from your outreach. You approve every message before it's sent, and if you leave, the domains are yours.",
   },
   {
     question: "What's in the Meeting Brief?",
     answer:
-      "A one-page summary you get before every call: company size, email provider, any gaps in their public email security records, the signal that triggered our outreach, their exact reply, and suggested opening questions.",
+      "A one-page summary you get before every call: company size, the signal that triggered our outreach, relevant public details about the business, their exact reply, and suggested opening questions.",
   },
   {
     question: "What counts as a qualified call?",
@@ -44,14 +62,13 @@ const faqs: { question: string; answer: ReactNode }[] = [
     answer: `You have ${site.badFitWindowHours} hours after the call to flag it as a bad fit against our written criteria. We replace flagged calls and no-shows at no extra cost, and use the feedback to tighten targeting.`,
   },
   {
-    question: "Do you work with other MSPs in my area?",
-    answer:
-      "No. We work with one MSP per metro and never with your local competitor.",
+    question: "Do you work with my competitors?",
+    answer: `No. ${site.exclusivity}`,
   },
   {
     question: "How long until calls start?",
     answer:
-      "Usually from week 4. Week 1 is setup: sending domains, inboxes, and your target list. In weeks 2-3, the inboxes warm up while we write and approve your emails together. From week 4 onward, qualified calls start landing on your calendar.",
+      "We plan for week 4. Week 1 is setup: sending domains, inboxes, and your target list. In weeks 2-3, the inboxes warm up while we write and approve your emails together. From week 4, campaigns go live and we work to book qualified calls on your calendar. How quickly calls follow depends on your market.",
   },
   {
     question: "Is there a contract?",
@@ -60,7 +77,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
   {
     question: `Why a ${site.initialTermDays}-day initial term?`,
     answer:
-      "The first few weeks are setup: sending domains, inboxes, and warmup, with calls usually starting from week 4. Ninety days gives your campaign about two months of live sending, which is enough time to judge it fairly.",
+      "The first few weeks are setup: sending domains, inboxes, and warmup, with campaigns going live from week 4. Ninety days gives your campaign about two months of live sending, which is enough time to judge it fairly.",
   },
   {
     question: "Will anyone cold call prospects in my name?",
@@ -78,7 +95,7 @@ export function Faq() {
         id="faq-heading"
         eyebrow="FAQ"
         title="Questions, answered"
-        description="What MSP owners usually ask before booking a call."
+        description="What owners usually ask before booking a call."
       />
       <div className="mx-auto mt-12 max-w-3xl space-y-3 md:mt-16">
         {faqs.map((faq, index) => {

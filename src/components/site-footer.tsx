@@ -36,18 +36,25 @@ export function SiteFooter() {
       <div className="mx-auto max-w-screen-xl px-4 text-sm text-gray-600 dark:text-gray-400 md:px-8">
         <div className="flex items-center justify-center gap-2 border-b border-black/5 py-4 dark:border-white/5 md:justify-start">
           <UsaFlag />
-          <p>Proudly built and operated in the USA. Working with MSPs nationwide, one per metro.</p>
+          <p>Proudly built and operated in the USA. Working with MSPs and commercial security integrators nationwide, one client per niche per metro.</p>
         </div>
         <div className="flex flex-col items-center justify-between gap-6 py-10 text-center md:flex-row md:items-start md:text-left">
           <div className="flex flex-col items-center gap-1 md:items-start">
             <Logo className="text-lg" markClassName="h-[34px]" size="small" />
-            <address className="not-italic">{site.displayLocation}</address>
+            <address className="not-italic">
+              {site.legalName} · {site.displayLocation}
+            </address>
             <a href={`mailto:${site.email}`} className={linkClasses}>
               {site.email}
             </a>
           </div>
           <div className="flex flex-col items-center gap-3 md:items-end">
-            <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <nav aria-label="Footer" className="flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-end">
+              {site.nicheList.map((niche) => (
+                <Link key={niche.id} to={niche.path} className={linkClasses}>
+                  {niche.cardTitle}
+                </Link>
+              ))}
               <Link to="/contact" className={linkClasses}>
                 Contact
               </Link>
@@ -56,6 +63,9 @@ export function SiteFooter() {
               </Link>
               <Link to="/terms" className={linkClasses}>
                 Terms of Service
+              </Link>
+              <Link to="/cookies" className={linkClasses}>
+                Cookie Policy
               </Link>
             </nav>
             <p>

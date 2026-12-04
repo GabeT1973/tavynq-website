@@ -17,7 +17,7 @@ const items = [
     icon: ListFilter,
     title: "Signal research + list building",
     description:
-      "Local businesses in your metro showing a public reason to talk, with verified decision-maker contacts.",
+      "Businesses in your metro showing a public reason to talk, with verified decision-maker contacts.",
   },
   {
     icon: PenLine,
@@ -29,19 +29,19 @@ const items = [
     icon: Inbox,
     title: "Inbox setup + warmup",
     description:
-      "Separate sending domains and inboxes, warmed up for 14 days. You own the domains, and your main domain is never at risk.",
+      "Separate sending domains and inboxes, warmed up for 14 days. You own the domains, and your main domain is kept out of it.",
   },
   {
     icon: MessageSquareReply,
-    title: "Replies handled within minutes",
+    title: "Replies handled fast",
     description:
-      "Every interested reply gets a fast answer and a booking link, so warm prospects don't go cold.",
+      "Every interested reply gets a prompt answer and a booking link, so warm prospects don't go cold.",
   },
   {
     icon: FileText,
     title: "A Meeting Brief for every call",
     description:
-      "Walk in knowing their size, email setup, security gaps, why we reached out, and what they said.",
+      "Walk in knowing their size, why we reached out, what they said, and what to ask.",
   },
   {
     icon: ChartColumn,
@@ -58,7 +58,7 @@ export function IncludedSection() {
         id="included-heading"
         eyebrow="What's included"
         title="Done for you, start to finish"
-        description="You run your MSP. We run the outbound."
+        description="You run your business. We run the outbound."
       />
       <ul className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
         {items.map((item, index) => (

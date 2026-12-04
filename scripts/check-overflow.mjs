@@ -20,7 +20,7 @@ import puppeteer from "puppeteer-core"
 
 const BASE_URL = process.env.CHECK_URL || "http://localhost:5173"
 const WIDTHS = [320, 360, 375, 390, 414, 768]
-const PAGES = ["/", "/privacy", "/terms", "/contact"]
+const PAGES = ["/", "/msp", "/security", "/privacy", "/terms", "/cookies", "/contact"]
 const THEMES = ["light", "dark"]
 const HEIGHT = 1000
 const SETTLE_MS = 400

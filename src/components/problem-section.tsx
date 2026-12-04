@@ -22,7 +22,7 @@ const problems = [
     icon: ShieldAlert,
     title: "Outbound feels like a risk to your name",
     description:
-      "Spammy blasts and pushy cold callers can damage a reputation you spent years building. So most MSPs never start.",
+      "Spammy blasts and pushy cold callers can damage a reputation you spent years building. So most owners never start.",
   },
 ]
 
@@ -32,8 +32,8 @@ export function ProblemSection() {
       <SectionHeading
         id="problem-heading"
         eyebrow="The problem"
-        title="Referrals built your MSP. They can't be scheduled."
-        description="Most MSPs grow on word of mouth. It works, right up until the pipeline goes quiet."
+        title="Referrals built your business. They can't be scheduled."
+        description="Most MSPs and security integrators grow on word of mouth. It works, right up until the pipeline goes quiet."
       />
       <ul className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3 md:gap-6">
         {problems.map((problem, index) => (

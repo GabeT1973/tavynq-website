@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 const steps = [
   {
     icon: Search,
-    title: "We learn your MSP",
+    title: "We learn your business",
     description:
       "A kickoff call to pin down your metro, the businesses you serve best, your services, and exactly what a qualified call means for you, in writing.",
   },
@@ -24,7 +24,7 @@ const steps = [
     icon: Rocket,
     title: "Campaigns go live",
     description:
-      "After a 14-day inbox warmup on separate sending domains, emails go out in small daily batches. Every interested reply gets a response within minutes.",
+      "After a 14-day inbox warmup on separate sending domains, emails go out in small daily batches. Every interested reply gets a prompt, personal response.",
   },
   {
     icon: CalendarCheck,

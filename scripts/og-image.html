@@ -1,8 +1,9 @@
 <!doctype html>
 <!--
   Source for public/og-image.png (the 1200x630 link-preview image).
-  Regenerate after editing (Windows, uses the Edge that ships with Windows; Chrome works the same way):
-    "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot="%CD%\public\og-image.png" "%CD%\scripts\og-image.html"
+  Regenerate after editing: node scripts/render-og-image.mjs
+  (uses puppeteer-core's real viewport emulation; the plain msedge --headless --screenshot CLI
+  doesn't reliably lay out at the requested size - see CLAUDE.md).
 -->
 <html lang="en">
   <head>
@@ -59,8 +60,8 @@
         filter: brightness(1.35) saturate(1.1) drop-shadow(0 0 8px rgba(59, 130, 246, 0.75));
       }
       h1 {
-        margin-top: 48px;
-        font-size: 72px;
+        margin-top: 44px;
+        font-size: 64px;
         line-height: 1.05;
         font-weight: 600;
         letter-spacing: -0.04em;
@@ -91,12 +92,12 @@
     <div class="glow"></div>
     <div class="grid"></div>
     <div class="content">
-      <div class="brand"><img class="mark" src="../src/assets/brand/signalfill-mark-84.png" alt="" />SignalFill</div>
-      <h1>Qualified sales calls, <span>booked for MSPs.</span></h1>
+      <div class="brand"><img class="mark" src="../src/assets/brand/signalfill-mark.svg" alt="" />SignalFill</div>
+      <h1>Qualified sales calls for <span>MSPs and commercial security integrators.</span></h1>
     </div>
     <div class="footer">
       <span class="pill">Signal-based cold email</span>
-      <span class="pill">One MSP per metro</span>
+      <span class="pill">One client per niche per metro</span>
     </div>
   </body>
 </html>

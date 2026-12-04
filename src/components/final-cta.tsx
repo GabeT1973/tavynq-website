@@ -10,10 +10,10 @@ const afterBooking = [
   { when: "Walkthrough call", what: "we map your ideal clients and metro." },
   { when: "Week 1", what: "sending domains, inboxes, and your target list set up." },
   { when: "Weeks 2-3", what: "inboxes warm up while we write and approve your emails together." },
-  { when: "Week 4 onward", what: "qualified calls start landing on your calendar." },
+  { when: "Week 4 onward", what: "campaigns go live, and we work to book qualified calls on your calendar." },
 ]
 
-const trustPoints = ["30 minutes", "Straight to the founder", "No obligation", "One MSP per metro"]
+const trustPoints = ["30 minutes", "Straight to the founder", "No obligation", "One client per niche per metro"]
 
 function AfterBookingTimeline() {
   return (
@@ -30,7 +30,7 @@ function AfterBookingTimeline() {
           <li key={step.when} className="relative flex gap-4">
             <span
               aria-hidden="true"
-              className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_4px_12px_-4px_rgb(37_99_235/0.6)]"
+              className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-blue-700 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_4px_12px_-4px_rgb(37_99_235/0.6)]"
             >
               {index + 1}
             </span>
@@ -92,7 +92,7 @@ export function FinalCta() {
           {trustPoints.map((point, index) => (
             <li key={point} className="flex items-center gap-3">
               {index > 0 && (
-                <span aria-hidden="true" className="hidden text-gray-400 sm:inline dark:text-gray-500">
+                <span aria-hidden="true" className="hidden text-gray-500 sm:inline dark:text-gray-400">
                   ·
                 </span>
               )}
