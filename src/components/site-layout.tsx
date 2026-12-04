@@ -1,16 +1,25 @@
 import { useLayoutEffect, type ReactNode } from "react"
 import { useLocation } from "react-router-dom"
+import { BackToTop } from "@/components/back-to-top"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { scrollToId } from "@/lib/scroll"
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const location = useLocation()
 
-  // New page = start at the top (BrowserRouter doesn't do this on its own). Links with a #hash
-  // are left alone; the target page scrolls to that section itself. "instant" overrides the
-  // html { scroll-behavior: smooth } so the jump doesn't animate down the old page.
+  // New page = start at the top (BrowserRouter doesn't do this on its own). "instant" overrides
+  // the html { scroll-behavior: smooth } so the jump doesn't animate down the old page. Links
+  // with a #hash (e.g. /terms#results-guarantee) scroll to that section on any page instead.
   useLayoutEffect(() => {
-    if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    if (!location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+      return
+    }
+    const frame = window.requestAnimationFrame(() =>
+      scrollToId(decodeURIComponent(location.hash.slice(1))),
+    )
+    return () => window.cancelAnimationFrame(frame)
   }, [location.pathname, location.hash])
 
   return (
@@ -31,6 +40,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       </main>
       <SiteFooter />
+      <BackToTop />
     </div>
   )
 }

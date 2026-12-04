@@ -6,15 +6,15 @@ import {
   useRef,
   useState,
   type FocusEvent,
-  type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
 } from "react"
-import { Link, useLocation, useNavigate } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import { ChevronDown, Menu, X } from "lucide-react"
 import { BookCallLink } from "@/components/book-call-link"
 import { Logo } from "@/components/logo"
+import { SectionLink } from "@/components/section-link"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { site } from "@/config/site"
-import { scrollToId } from "@/lib/scroll"
 import { useActiveSection, useScrolled } from "@/lib/use-active-section"
 import { cn } from "@/lib/utils"
 
@@ -44,7 +44,6 @@ function useOutsideClick(ref: React.RefObject<HTMLElement | null>, active: boole
 
 export function SiteHeader() {
   const location = useLocation()
-  const navigate = useNavigate()
   const isHome = location.pathname === "/"
   const onNichePage = nichePaths.includes(location.pathname)
   // The menu remembers which page it was opened on, so any navigation closes it without an
@@ -73,18 +72,6 @@ export function SiteHeader() {
   const closeMenu = useCallback(() => setMenuOpen(false), [setMenuOpen])
   useOutsideClick(headerRef, menuOpen, closeMenu)
 
-  function handleSectionClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
-    event.preventDefault()
-    setMenuOpen(false)
-
-    if (isHome) {
-      scrollToId(id)
-      window.history.replaceState(null, "", `#${id}`)
-    } else {
-      navigate(`/#${id}`)
-    }
-  }
-
   return (
     <header
       ref={headerRef}
@@ -105,18 +92,18 @@ export function SiteHeader() {
           <Logo />
         </Link>
 
-        <DesktopNav active={active} onSectionClick={handleSectionClick} />
+        <DesktopNav active={active} />
 
         <div className="flex items-center gap-2 justify-self-end sm:gap-3">
           <ThemeToggle />
-          <BookCallLink size="sm" className="hidden min-[380px]:inline-flex" />
+          <BookCallLink size="sm" className="hidden max-lg:py-3 min-[400px]:inline-flex" />
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 text-gray-700 transition-colors hover:border-blue-600/40 hover:text-blue-600 active:scale-95 lg:hidden dark:border-white/10 dark:text-gray-200 dark:hover:border-blue-400/40 dark:hover:text-blue-400"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 text-gray-700 transition-colors hover:border-blue-600/40 hover:text-blue-600 active:scale-95 lg:hidden dark:border-white/10 dark:text-gray-200 dark:hover:border-blue-400/40 dark:hover:text-blue-400"
           >
             {menuOpen ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
           </button>
@@ -141,9 +128,9 @@ export function SiteHeader() {
               </li>
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <a
-                    href={`/#${link.id}`}
-                    onClick={(event) => handleSectionClick(event, link.id)}
+                  <SectionLink
+                    id={link.id}
+                    onNavigate={() => setMenuOpen(false)}
                     aria-current={active === link.id ? "location" : undefined}
                     className={cn(
                       "block rounded-lg px-3 py-3 text-base transition-colors",
@@ -153,11 +140,20 @@ export function SiteHeader() {
                     )}
                   >
                     {link.label}
-                  </a>
+                  </SectionLink>
                 </li>
               ))}
             </ul>
             <BookCallLink size="lg" className="mt-3 w-full" />
+            <p className="mt-3 text-center text-sm text-gray-600 dark:text-gray-400">
+              Have a question first?{" "}
+              <Link
+                to="/contact"
+                className="inline-block py-2 font-medium text-blue-700 underline underline-offset-2 dark:text-blue-400"
+              >
+                Ask it here
+              </Link>
+            </p>
           </nav>
         </div>
       </div>
@@ -225,6 +221,36 @@ function WhoWeHelpDropdown({ active }: { active: boolean }) {
   const wrapperRef = useRef<HTMLLIElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelId = useId()
+  // Mouse users get hover-to-open with a short grace period on leave (so moving the pointer
+  // down into the panel doesn't close it). If hover opened it, a click "pins" it open
+  // instead of toggling it shut under the cursor.
+  const closeTimer = useRef<number | undefined>(undefined)
+  const openedByHover = useRef(false)
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+
+  function handlePointerEnter(event: ReactPointerEvent<HTMLLIElement>) {
+    if (event.pointerType !== "mouse") return
+    window.clearTimeout(closeTimer.current)
+    if (!open) {
+      openedByHover.current = true
+      setOpen(true)
+    }
+  }
+
+  function handlePointerLeave(event: ReactPointerEvent<HTMLLIElement>) {
+    if (event.pointerType !== "mouse" || !openedByHover.current) return
+    closeTimer.current = window.setTimeout(() => setOpen(false), 200)
+  }
+
+  function handleButtonClick() {
+    if (open && openedByHover.current) {
+      openedByHover.current = false
+      return
+    }
+    openedByHover.current = false
+    setOpen(!open)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -246,14 +272,20 @@ function WhoWeHelpDropdown({ active }: { active: boolean }) {
   }
 
   return (
-    <li ref={wrapperRef} className="relative" onBlur={handleBlur}>
+    <li
+      ref={wrapperRef}
+      className="relative"
+      onBlur={handleBlur}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+    >
       <button
         ref={buttonRef}
         type="button"
         data-section={WHO_KEY}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen(!open)}
+        onClick={handleButtonClick}
         className={cn(
           "flex items-center gap-1 rounded-full px-3.5 py-1.5 transition-colors duration-200",
           active || open
@@ -301,13 +333,7 @@ function WhoWeHelpDropdown({ active }: { active: boolean }) {
 }
 
 // Centered links with a pill that slides to whichever section (or niche page) is active.
-function DesktopNav({
-  active,
-  onSectionClick,
-}: {
-  active: string | null
-  onSectionClick: (event: MouseEvent<HTMLAnchorElement>, id: string) => void
-}) {
+function DesktopNav({ active }: { active: string | null }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
 
@@ -343,10 +369,9 @@ function DesktopNav({
           <WhoWeHelpDropdown active={active === WHO_KEY} />
           {navLinks.map((link) => (
             <li key={link.id}>
-              <a
-                href={`/#${link.id}`}
+              <SectionLink
+                id={link.id}
                 data-section={link.id}
-                onClick={(event) => onSectionClick(event, link.id)}
                 aria-current={active === link.id ? "location" : undefined}
                 className={cn(
                   "block rounded-full px-3.5 py-1.5 transition-colors duration-200",
@@ -356,7 +381,7 @@ function DesktopNav({
                 )}
               >
                 {link.label}
-              </a>
+              </SectionLink>
             </li>
           ))}
         </ul>

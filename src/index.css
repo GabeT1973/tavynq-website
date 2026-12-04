@@ -147,7 +147,7 @@
     }
   /* Anchored sections land below the sticky header instead of under it. */
   main [id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5.5rem;
     }
   /* Visible keyboard focus everywhere, in both themes. */
   :focus-visible {

@@ -1,5 +1,8 @@
+import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
+import { BookCallLink } from "@/components/book-call-link"
 import { Logo } from "@/components/logo"
+import { SectionLink } from "@/components/section-link"
 import { site } from "@/config/site"
 
 const starRows = [
@@ -28,51 +31,102 @@ function UsaFlag() {
   )
 }
 
-const linkClasses = "hover:text-blue-600 dark:hover:text-blue-400"
+// Links are full-width blocks with vertical padding so they're comfortable thumb targets on
+// phones (~40px tall) while staying compact on desktop.
+const linkClasses =
+  "block py-2.5 transition-colors hover:text-blue-700 md:py-1.5 dark:hover:text-blue-400"
+
+// One "Footer" navigation landmark holds all three groups; each group is a headed list.
+function FooterGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-900 dark:text-white">
+        {title}
+      </h2>
+      <ul className="mt-2 md:mt-3">{children}</ul>
+    </div>
+  )
+}
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-black/5 dark:border-white/5">
       <div className="mx-auto max-w-screen-xl px-4 text-sm text-gray-600 dark:text-gray-400 md:px-8">
-        <div className="flex items-center justify-center gap-2 border-b border-black/5 py-4 dark:border-white/5 md:justify-start">
+        <div className="flex items-center gap-2 border-b border-black/5 py-4 dark:border-white/5">
           <UsaFlag />
-          <p>Proudly built and operated in the USA. Working with MSPs and commercial security integrators nationwide, one client per niche per metro.</p>
+          <p>
+            Proudly built and operated in the USA. Working with MSPs and commercial security
+            integrators nationwide, one client per niche per metro.
+          </p>
         </div>
-        <div className="flex flex-col items-center justify-between gap-6 py-10 text-center md:flex-row md:items-start md:text-left">
-          <div className="flex flex-col items-center gap-1 md:items-start">
+
+        <div className="grid gap-10 py-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,3fr)] md:gap-8">
+          <div className="flex flex-col items-start gap-1.5">
             <Logo className="text-lg" markClassName="h-[34px]" size="small" />
-            <address className="not-italic">
+            <address className="mt-2 not-italic">
               {site.legalName} · {site.displayLocation}
             </address>
-            <a href={`mailto:${site.email}`} className={linkClasses}>
+            <a href={`mailto:${site.email}`} className="py-1 hover:text-blue-700 dark:hover:text-blue-400">
               {site.email}
             </a>
+            <BookCallLink size="sm" className="mt-3 max-lg:py-3" />
           </div>
-          <div className="flex flex-col items-center gap-3 md:items-end">
-            <nav aria-label="Footer" className="flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-end">
+
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:gap-x-8">
+            <FooterGroup title="Who we help">
               {site.nicheList.map((niche) => (
-                <Link key={niche.id} to={niche.path} className={linkClasses}>
-                  {niche.cardTitle}
-                </Link>
+                <li key={niche.id}>
+                  <Link to={niche.path} className={linkClasses}>
+                    {niche.cardTitle}
+                  </Link>
+                </li>
               ))}
-              <Link to="/contact" className={linkClasses}>
-                Contact
-              </Link>
-              <Link to="/privacy" className={linkClasses}>
-                Privacy Policy
-              </Link>
-              <Link to="/terms" className={linkClasses}>
-                Terms of Service
-              </Link>
-              <Link to="/cookies" className={linkClasses}>
-                Cookie Policy
-              </Link>
-            </nav>
-            <p>
-              &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
-            </p>
-          </div>
+            </FooterGroup>
+            <FooterGroup title="Explore">
+              <li>
+                <SectionLink id="how-it-works" className={linkClasses}>
+                  How it works
+                </SectionLink>
+              </li>
+              <li>
+                <SectionLink id="pricing" className={linkClasses}>
+                  Pricing
+                </SectionLink>
+              </li>
+              <li>
+                <SectionLink id="faq" className={linkClasses}>
+                  FAQ
+                </SectionLink>
+              </li>
+              <li>
+                <Link to="/contact" className={linkClasses}>
+                  Ask a question
+                </Link>
+              </li>
+            </FooterGroup>
+            <FooterGroup title="Legal">
+              <li>
+                <Link to="/privacy" className={linkClasses}>
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className={linkClasses}>
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link to="/cookies" className={linkClasses}>
+                  Cookie Policy
+                </Link>
+              </li>
+            </FooterGroup>
+          </nav>
         </div>
+
+        <p className="border-t border-black/5 py-6 dark:border-white/5">
+          &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
+        </p>
       </div>
     </footer>
   )
