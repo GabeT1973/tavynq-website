@@ -1,46 +1,88 @@
-// DRAFT - have reviewed before relying on it.
+// TODO(legal): DRAFT pending attorney review. Do not treat as final legal advice.
+// Keep the Calendly / cookies details in sync with src/pages/cookies.tsx.
+import { Link } from "react-router-dom"
 import { LegalEmailLink, LegalList, LegalPage, LegalSection } from "@/components/legal-page"
 import { site } from "@/config/site"
 import { usePageMeta } from "@/lib/use-page-meta"
 
 const strong = "font-medium text-gray-900 dark:text-white"
+const linkClasses = "underline underline-offset-2"
 
 export function Privacy() {
-  usePageMeta(
-    `Privacy Policy | ${site.name}`,
-    `How ${site.name} collects, uses, and protects information through its website and B2B outreach.`,
-  )
+  usePageMeta(site.seo.pages["/privacy"].title, site.seo.pages["/privacy"].description)
 
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="October 11, 2026">
+    <LegalPage title="Privacy Policy" lastUpdated="December 3, 2026">
       <LegalSection title="Overview">
         <p>
-          {site.legalName} ("{site.name}," "we," "us") is a lead generation agency for managed
-          IT service providers (MSPs). We use email outreach to book sales calls for our own
-          business and for our clients. This policy explains what information we collect
-          through signalfill.com, our outreach, and our client work, and how we use it.
+          {site.legalName} ("{site.name}," "we," "us") is a lead generation agency for{" "}
+          {site.niches.msp.full} (MSPs) and {site.niches.security.full}. We use email outreach
+          to book sales calls for our own business and for our clients. This policy explains
+          what information we collect through signalfill.com, our outreach, and our client
+          work, and how we use it.
         </p>
       </LegalSection>
 
-      <LegalSection title="Information We Collect">
+      <LegalSection title="Information You Give Us">
         <p>
-          <strong className={strong}>Contact form and email.</strong> When you use our contact
-          form or email us, we collect what you provide, such as your name, work email,
-          company website, metro, and question.
+          <strong className={strong}>Contact form.</strong> When you use our contact form, we
+          collect your name, email address, company, and message. The form is delivered to our
+          inbox by our email delivery provider, Resend. We use it only to answer you; we don't
+          add you to a mailing list.
         </p>
         <p>
-          <strong className={strong}>Booking details (Calendly).</strong> Our booking calendar
-          is provided by Calendly and embedded on our site. It loads when you scroll to it.
-          Calendly collects the details you enter to book a call (such as your name, email,
-          chosen time, and answers to booking questions) and shares them with us. Calendly may
-          set its own cookies, and its own privacy policy also applies.
+          <strong className={strong}>Email.</strong> If you email us, we receive your message
+          and anything you include in it.
         </p>
         <p>
-          <strong className={strong}>Site analytics.</strong> We don't currently use analytics
-          or set advertising or tracking cookies ourselves. Our hosting provider may log basic
-          technical data (such as IP address and browser type) to operate and secure the site.
-          If we add basic site analytics later, we'll update this policy first. Your browser
-          stores your light/dark theme choice locally on your device.
+          <strong className={strong}>Booking a call (Calendly).</strong> When you book a call,
+          Calendly collects the details you enter (such as your name, email, chosen time, and
+          answers to booking questions) and shares them with us.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Cookies, Analytics, and Embedded Services">
+        <p>
+          Our own site code sets no cookies, and we don't use analytics, advertising, or
+          tracking tools. If you use the light/dark switch, your browser stores that choice on
+          your device only.
+        </p>
+        <p>Our pages include these third-party services:</p>
+        <LegalList>
+          <li>
+            <strong className={strong}>Calendly booking calendar.</strong> Shown in a frame on
+            our home, MSP, and security integrator pages, and loaded automatically when you
+            scroll near it. Once loaded, Calendly sets its own cookies (in our December 3, 2026
+            test: <code>__cf_bm</code> and <code>_cfuvid</code> from Cloudflare for security,
+            and <code>_GRECAPTCHA</code> from Google reCAPTCHA for spam protection). Inside its
+            frame, Calendly also loaded Google Analytics, Google Tag Manager, Meta (Facebook)
+            Pixel, Segment, Sprig, Braze, Stripe, and Airbrake, and stored visitor identifiers
+            for Segment and Sprig in your browser. These are Calendly's tools, governed by{" "}
+            <a
+              href="https://calendly.com/legal/privacy-notice"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClasses}
+            >
+              Calendly's Privacy Notice
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            . Our "Book a call" buttons open Calendly's own site, where the same applies.
+          </li>
+          <li>
+            <strong className={strong}>Fonts and icons.</strong> Served from our own site, so
+            no request goes to Google Fonts or another font service.
+          </li>
+          <li>
+            <strong className={strong}>Video (YouTube).</strong> We don't currently show video.
+            If we add one, its preview image will load from YouTube, and the player will load,
+            in YouTube's privacy-enhanced mode, only when you press play.
+          </li>
+        </LegalList>
+        <p>
+          Our <Link to="/cookies" className={linkClasses}>Cookie Policy</Link> lists every cookie
+          in detail. Our hosting provider, Vercel, processes basic technical data (such as IP
+          address and browser type) to deliver and secure the site.
         </p>
       </LegalSection>
 
@@ -51,10 +93,10 @@ export function Privacy() {
           providers and publicly available sources. We verify email addresses before sending.
         </p>
         <p>
-          We also review publicly available information about businesses, such as published
-          DNS and email security records, job postings, office announcements, and company
-          size. We only look at public information. We never scan, probe, or test anyone's
-          systems.
+          We also review publicly available information about businesses, such as job
+          postings, office openings and moves, building permits and construction or tenant
+          build-out announcements, company size, and published DNS and email security records.
+          We only look at public information. We never scan, probe, or test anyone's systems.
         </p>
         <p>
           If you received an email from us or on a client's behalf, it was sent because your
@@ -62,7 +104,13 @@ export function Privacy() {
         </p>
       </LegalSection>
 
-      <LegalSection title="How to Opt Out">
+      <LegalSection title="Email Outreach and CAN-SPAM">
+        <p>
+          Our outreach, including emails we send on clients' behalf, is designed to follow the
+          U.S. CAN-SPAM Act. Every email identifies the sender, uses an honest subject line,
+          includes a valid postal address, and includes a clear way to opt out of future
+          emails.
+        </p>
         <p>You can stop our emails at any time, in either of these ways:</p>
         <LegalList>
           <li>Use the opt-out included in any email we send.</li>
@@ -123,8 +171,8 @@ export function Privacy() {
         </LegalList>
         <p>
           We also use business data and email verification providers to build and check
-          prospect lists, Stripe to process payments, and YouTube to host video. We may
-          disclose information if required by law.
+          prospect lists, and Stripe to process client payments. We may disclose information
+          if required by law.
         </p>
       </LegalSection>
 
