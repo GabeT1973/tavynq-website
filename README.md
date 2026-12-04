@@ -1,21 +1,23 @@
 # SignalFill website
 
 Marketing site for **SignalFill**, a lead generation agency for managed IT service providers
-(MSPs). We use signal-based cold email to book qualified sales calls from local businesses.
-One-page site with pricing, FAQ, an optional VSL, and a "Book a call" (Calendly) call to
-action. Live at https://www.signalfill.com.
+(MSPs) and commercial security integrators. We use signal-based cold email to book qualified
+sales calls. A shared homepage (pricing, FAQ, an optional VSL, "Book a call" via Calendly),
+one page per niche (`/msp`, `/security`), and Privacy / Terms / Cookie policies. Live at
+https://www.signalfill.com.
 
 ## Editing content
 
 Almost everything you'd want to change lives in **`src/config/site.ts`**:
 
-- niche, offer/headline, hero subhead
+- both niches (`site.niches`: card text, niche-page hero, signals, example email, what the
+  client approves), offer/headline, hero subhead, exclusivity wording
 - pricing (the single Standard plan's monthly rate), what it includes, the tailored-plans
   note, and the bad-fit window
 - the "qualified call" definition
 - Calendly URL, YouTube video ID (the video section stays hidden until it is set), contact
   email, public display location (city/region only)
-- page title, meta description, and social preview text
+- every page's title and meta description (`site.seo.pages`), and social preview text
 
 `index.html`'s `<head>` (title, meta, Open Graph, JSON-LD) is filled from that file at build
 time by a small plugin in `vite.config.ts`, so edit the config, not `index.html`.
@@ -45,8 +47,8 @@ npm run check:overflow  # horizontal-overflow check across widths/themes/pages (
 
 - `vercel.json`: redirects for removed pages + SPA rewrite.
 - `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`: SEO / install metadata.
-- `public/og-image.png`: link-preview image, generated from `scripts/og-image.html`
-  (regeneration command is at the top of that file).
+- `public/og-image.png`: link-preview image, generated from `scripts/og-image.html` with
+  `node scripts/render-og-image.mjs`.
 - `scripts/generate-brand-assets.mjs`: regenerates the header logo mark, favicons, and app
   icons from `src/assets/brand/signalfill-logo-master.png` (run `npm i --no-save sharp potrace`
   first; see the script header).
