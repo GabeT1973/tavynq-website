@@ -1,6 +1,7 @@
 import { useEffect, type MouseEvent } from "react"
 import { useLocation } from "react-router-dom"
 import { PlayCircle } from "lucide-react"
+import { AudienceCards } from "@/components/audience-cards"
 import { BookCallLink, pillSecondary } from "@/components/book-call-link"
 import { DifferentSection } from "@/components/different-section"
 import { Faq } from "@/components/faq"
@@ -71,6 +72,7 @@ export function Home() {
           Email only, no cold callers. No setup fee. Bad-fit calls and no-shows replaced.
         </p>
       </HeroSection>
+      <AudienceCards />
       {hasVideo && <VslSection videoId={site.youtubeId} />}
       <ProblemSection />
       <HowItWorks />

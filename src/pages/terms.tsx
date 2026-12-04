@@ -1,18 +1,17 @@
-// DRAFT - have reviewed before relying on it.
+// TODO(legal): DRAFT pending attorney review. Do not treat as final legal advice.
 import { LegalEmailLink, LegalList, LegalPage, LegalSection } from "@/components/legal-page"
+import { guaranteeText } from "@/components/results-guarantee"
 import { site } from "@/config/site"
 import { usePageMeta } from "@/lib/use-page-meta"
 
 const strong = "font-medium text-gray-900 dark:text-white"
+const g = site.resultsGuarantee
 
 export function Terms() {
-  usePageMeta(
-    `Terms of Service | ${site.name}`,
-    `The terms that apply to using the ${site.name} website and its B2B lead generation services.`,
-  )
+  usePageMeta(site.seo.pages["/terms"].title, site.seo.pages["/terms"].description)
 
   return (
-    <LegalPage title="Terms of Service" lastUpdated="October 11, 2026">
+    <LegalPage title="Terms of Service" lastUpdated="December 3, 2026">
       <LegalSection title="Agreement to These Terms">
         <p>
           These Terms of Service ("Terms") apply to your use of signalfill.com and to services
@@ -28,7 +27,8 @@ export function Terms() {
 
       <LegalSection title="Our Services">
         <p>
-          {site.name} provides lead generation for {site.niche.full}. Through{" "}
+          {site.name} provides lead generation for {site.niches.msp.full} and{" "}
+          {site.niches.security.full}. Through{" "}
           {site.offer.systemName}, we research public business signals, build prospect lists,
           set up and warm up sending domains and inboxes, write email outreach for your
           approval, send it, handle replies, and book sales calls on your calendar, with a
@@ -42,60 +42,96 @@ export function Terms() {
         </p>
       </LegalSection>
 
-      <LegalSection title="No Guarantee of Results">
+      <LegalSection title="Outreach Results">
         <p>
           Outreach results depend on many things outside our control, including your market,
-          offer, pricing, reputation, and how you run sales calls. We do not guarantee any
-          number of replies, meetings, or qualified calls, any closed deals, or any revenue.
+          offer, pricing, reputation, and how you run sales calls. Except for the Results
+          Guarantee below, we do not guarantee any number of replies, meetings, or qualified
+          calls, any closed deals, or any revenue.
         </p>
         <p>
           Any estimates, targets, examples, projections, or calculator outputs we share, on
           this site, on a call, or in writing, are illustrations only, not promises. Where we
           offer to replace a bad-fit call or a no-show, it means we'll work to book another
-          call in its place at no extra cost. It isn't a commitment to deliver a set number of
-          calls.
+          call in its place at no extra cost. Outside the Results Guarantee, it isn't a commitment
+          to deliver a set number of calls.
         </p>
       </LegalSection>
 
-      <LegalSection title="Fees and Payment">
+      {/* TODO(legal): review this section with the rest of the Terms. The number and other
+          values come from site.resultsGuarantee in src/config/site.ts. */}
+      <LegalSection title="Results Guarantee">
+        <p>{guaranteeText}</p>
+        <LegalList>
+          <li>
+            <strong className={strong}>When the {g.days} days start.</strong> The {g.days}-day
+            period starts on the date the first outreach email for your campaign is sent, not
+            your signup date. Setup and inbox warmup take 2-3 weeks before that.
+          </li>
+          <li>
+            <strong className={strong}>What counts as a qualified meeting.</strong> A scheduled
+            call with a decision-maker at a business that matches the target profile agreed in
+            your client agreement, who attends the call. No-shows and bad-fit meetings don't
+            count toward the guarantee; they're replaced at no extra cost, as described above.
+          </li>
+          <li>
+            <strong className={strong}>Your part.</strong> The guarantee applies only if you
+            approve email copy within {g.copyApprovalBusinessDays} business days of receiving it
+            and respond to booked meetings within {g.meetingResponseBusinessDays} business day.
+          </li>
+          <li>
+            <strong className={strong}>The remedy.</strong> If the guarantee applies and isn't
+            met, you get one free month of service, as a credit on your next invoice. It is not
+            a cash refund. Each client can receive the guarantee once.
+          </li>
+        </LegalList>
+      </LegalSection>
+
+      {/* TODO(Gabe): review this Billing and Cancellation section before relying on it. It
+          restates the pricing terms on the site and makes no refund promise: fees for a month
+          already started aren't prorated or refunded. */}
+      <LegalSection title="Billing and Cancellation">
         <p>
           Prices shown on this site are a general guide. Your rate is set in your client
-          agreement.
+          agreement. There is no setup fee.
         </p>
         <LegalList>
           <li>
-            <strong className={strong}>Billing.</strong> Services are billed monthly, in
+            <strong className={strong}>Monthly billing.</strong> Services are billed monthly, in
             advance. Payment is due on receipt of each invoice.
+          </li>
+          <li>
+            <strong className={strong}>Initial term.</strong> Each engagement starts with a{" "}
+            {site.initialTermDays}-day initial term.
+          </li>
+          <li>
+            <strong className={strong}>After the initial term.</strong> The engagement continues
+            month-to-month until either side ends it with {site.cancellationNoticeDays} days'
+            written notice. Notice can be given during the initial term, to take effect when the
+            initial term ends.
+          </li>
+          <li>
+            <strong className={strong}>No proration.</strong> Fees for a billing month that has
+            already started are not prorated or refunded, including if services end partway
+            through that month.
           </li>
           <li>
             <strong className={strong}>Non-payment.</strong> If an invoice is unpaid, we may
             pause services, including sending, until it is paid.
           </li>
           <li>
-            <strong className={strong}>Refunds.</strong> Fees are non-refundable once a billing
-            period begins, including if services end partway through that period.
-          </li>
-          <li>
             <strong className={strong}>Price changes.</strong> We may change our prices with 30
             days' written notice. A change applies from your first billing period after the
             notice period ends.
           </li>
+          <li>
+            <strong className={strong}>Ending early for breach.</strong> Either side may end the
+            engagement early, by written notice, if the other side materially breaches these
+            Terms or the client agreement and doesn't fix the breach within{" "}
+            {site.cancellationNoticeDays} days of being told about it in writing. Unpaid fees for
+            services already provided stay due after termination.
+          </li>
         </LegalList>
-      </LegalSection>
-
-      <LegalSection title="Term and Termination">
-        <p>
-          Each engagement starts with a {site.initialTermDays}-day initial term. After that, it
-          continues month-to-month until either side ends it with{" "}
-          {site.cancellationNoticeDays} days' written notice. Notice can be given during the
-          initial term, to take effect when the initial term ends.
-        </p>
-        <p>
-          Either side may end the engagement early, by written notice, if the other side
-          materially breaches these Terms or the client agreement and doesn't fix the breach
-          within {site.cancellationNoticeDays} days of being told about it in writing. Unpaid
-          fees for services already provided stay due after termination.
-        </p>
       </LegalSection>
 
       <LegalSection title="Your Responsibilities as a Client">
@@ -143,11 +179,14 @@ export function Terms() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Metro Exclusivity">
+      <LegalSection title="Exclusivity">
         <p>
-          While your account is active and in good standing, we won't run lead generation for
-          another MSP in your metro, as defined in your client agreement. Exclusivity ends if
-          your account lapses, is paused for non-payment, or terminates.
+          We work with one client per niche per metro. While your account is active and in good
+          standing, we won't run lead generation for another business in your niche (another
+          MSP if you're an MSP, or another commercial security integrator if you're an
+          integrator) in your metro, as defined in your client agreement. We may work with a
+          business in a different niche in the same metro. Exclusivity ends if your account
+          lapses, is paused for non-payment, or terminates.
         </p>
       </LegalSection>
 
@@ -203,7 +242,8 @@ export function Terms() {
 
       <LegalSection title="Governing Law">
         <p>
-          These Terms are governed by the laws of the State of Florida, without regard to its
+          {site.legalName} is based in Florida, United States. These Terms are governed by the
+          laws of the State of Florida and applicable U.S. federal law, without regard to
           conflict-of-law rules.
         </p>
       </LegalSection>

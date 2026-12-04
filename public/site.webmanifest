@@ -1,7 +1,7 @@
 {
   "name": "SignalFill",
   "short_name": "SignalFill",
-  "description": "Qualified sales calls for MSPs, booked with signal-based cold email.",
+  "description": "Qualified sales calls for MSPs and commercial security integrators, booked with signal-based cold email.",
   "start_url": "/",
   "icons": [
     {

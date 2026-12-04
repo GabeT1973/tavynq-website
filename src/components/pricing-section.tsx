@@ -1,6 +1,7 @@
 import { Check, CircleCheck, RefreshCw, SlidersHorizontal } from "lucide-react"
 import { BookCallLink } from "@/components/book-call-link"
 import { cardBase } from "@/components/card"
+import { ResultsGuarantee } from "@/components/results-guarantee"
 import { Reveal } from "@/components/reveal"
 import { Section } from "@/components/section"
 import { SectionHeading } from "@/components/section-heading"
@@ -59,6 +60,10 @@ export function PricingSection() {
             </div>
           </div>
         </div>
+      </Reveal>
+
+      <Reveal className="mx-auto mt-6 max-w-4xl">
+        <ResultsGuarantee />
       </Reveal>
 
       <Reveal className="mx-auto mt-6 max-w-4xl">

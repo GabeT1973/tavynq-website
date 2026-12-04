@@ -25,7 +25,7 @@ const nodes: Node[] = [
   {
     id: "3",
     title: "Fast follow-up",
-    description: "Replies answered within minutes.",
+    description: "Interested replies answered fast.",
     icon: MessageSquareReply,
   },
   {

@@ -5,44 +5,36 @@ import { site } from "@/config/site"
 import { usePageMeta } from "@/lib/use-page-meta"
 import { cn } from "@/lib/utils"
 
+// Only what's needed to answer a question: name, email, company, message.
 type FormState = {
   name: string
   email: string
-  website: string
-  metro: string
+  company: string
   question: string
 }
 
-const initialState: FormState = {
-  name: "",
-  email: "",
-  website: "",
-  metro: "",
-  question: "",
-}
+const initialState: FormState = { name: "", email: "", company: "", question: "" }
+// Order matters: on a failed submit, focus goes to the first field with an error.
+const fieldOrder: (keyof FormState)[] = ["name", "email", "company", "question"]
 
 type FormErrors = Partial<Record<keyof FormState, string>>
 type Status = "idle" | "submitting" | "success" | "error"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-// Accepts "acme.com", "www.acme.com", or a full https:// URL.
-const WEBSITE_PATTERN = /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i
+// Keep in sync with the limits in api/contact.ts.
+const MAX_LENGTH = { name: 100, email: 254, company: 150, question: 5000 } as const
 
 const inputClasses =
-  "mt-2 w-full rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm transition-[border-color,box-shadow] placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 aria-[invalid=true]:border-red-500 dark:border-white/10 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500"
+  "mt-2 w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm transition-[border-color,box-shadow] placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/25 aria-[invalid=true]:border-red-600 dark:border-white/20 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-blue-400 dark:focus:ring-blue-400/30 dark:aria-[invalid=true]:border-red-400"
 
 function Field({
   id,
   label,
-  required = false,
-  hint,
   error,
   children,
 }: {
   id: keyof FormState
   label: string
-  required?: boolean
-  hint?: string
   error?: string
   children: ReactNode
 }) {
@@ -50,21 +42,12 @@ function Field({
     <div>
       <label htmlFor={id} className="block text-sm font-medium text-gray-900 dark:text-white">
         {label}
-        {required ? (
-          <span aria-hidden="true" className="text-blue-600 dark:text-blue-400">
-            {" "}
-            *
-          </span>
-        ) : (
-          <span className="font-normal text-gray-500 dark:text-gray-400"> (optional)</span>
-        )}
+        <span aria-hidden="true" className="text-blue-600 dark:text-blue-400">
+          {" "}
+          *
+        </span>
       </label>
       {children}
-      {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-sm text-gray-600 dark:text-gray-400">
-          {hint}
-        </p>
-      )}
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-sm text-red-600 dark:text-red-400">
           {error}
@@ -75,16 +58,16 @@ function Field({
 }
 
 export function Contact() {
-  usePageMeta(
-    `Ask a question | ${site.name}`,
-    `Have a question before you book? Send it to ${site.name} and get a straight answer from the founder within 24-48 hours.`,
-  )
+  usePageMeta(site.seo.pages["/contact"].title, site.seo.pages["/contact"].description)
 
   const [form, setForm] = useState<FormState>(initialState)
+  // Honeypot: hidden from people (and screen readers), but bots that fill every field fill it.
+  const [honeypot, setHoneypot] = useState("")
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<Status>("idle")
   const [errorMessage, setErrorMessage] = useState("")
   const successHeadingRef = useRef<HTMLHeadingElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     if (status === "success") successHeadingRef.current?.focus()
@@ -95,9 +78,16 @@ export function Contact() {
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }))
   }
 
-  function describedBy(key: keyof FormState, hasHint = false) {
-    if (errors[key]) return `${key}-error`
-    return hasHint ? `${key}-hint` : undefined
+  function fieldProps(key: keyof FormState) {
+    return {
+      id: key,
+      value: form[key],
+      maxLength: MAX_LENGTH[key],
+      required: true,
+      "aria-invalid": !!errors[key],
+      "aria-describedby": errors[key] ? `${key}-error` : undefined,
+      className: inputClasses,
+    }
   }
 
   function validate(): boolean {
@@ -107,17 +97,15 @@ export function Contact() {
     if (!form.email.trim()) {
       nextErrors.email = "Please enter your work email."
     } else if (!EMAIL_PATTERN.test(form.email.trim())) {
-      nextErrors.email = "Please enter a valid email address."
+      nextErrors.email = "Please enter a valid email address, like you@company.com."
     }
-    if (!form.website.trim()) {
-      nextErrors.website = "Please enter your company website."
-    } else if (!WEBSITE_PATTERN.test(form.website.trim())) {
-      nextErrors.website = "Please enter a website like yourmsp.com."
-    }
+    if (!form.company.trim()) nextErrors.company = "Please enter your company name."
     if (!form.question.trim()) nextErrors.question = "Please type your question."
 
     setErrors(nextErrors)
-    return Object.keys(nextErrors).length === 0
+    const firstInvalid = fieldOrder.find((key) => nextErrors[key])
+    if (firstInvalid) formRef.current?.querySelector<HTMLElement>(`#${firstInvalid}`)?.focus()
+    return !firstInvalid
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -134,9 +122,9 @@ export function Contact() {
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
-          website: form.website.trim(),
-          metro: form.metro.trim(),
+          company: form.company.trim(),
           question: form.question.trim(),
+          fax: honeypot,
         }),
       })
 
@@ -186,86 +174,73 @@ export function Contact() {
       </p>
 
       <form
+        ref={formRef}
         onSubmit={handleSubmit}
         noValidate
+        aria-describedby="form-required-note"
         className="mt-10 space-y-6 rounded-2xl border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.10)] md:p-8 dark:border-white/[0.07] dark:bg-gray-900/60 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
       >
+        <p id="form-required-note" className="text-sm text-gray-600 dark:text-gray-400">
+          All fields are required.
+        </p>
+
         <div className="grid gap-6 sm:grid-cols-2">
-          <Field id="name" label="Name" required error={errors.name}>
+          <Field id="name" label="Name" error={errors.name}>
             <input
-              id="name"
               type="text"
               autoComplete="name"
-              value={form.name}
               onChange={(e) => update("name", e.target.value)}
-              aria-required="true"
-              aria-invalid={!!errors.name}
-              aria-describedby={describedBy("name")}
-              className={inputClasses}
+              {...fieldProps("name")}
             />
           </Field>
-          <Field id="email" label="Work email" required error={errors.email}>
+          <Field id="email" label="Work email" error={errors.email}>
             <input
-              id="email"
               type="email"
               autoComplete="email"
-              value={form.email}
               onChange={(e) => update("email", e.target.value)}
-              aria-required="true"
-              aria-invalid={!!errors.email}
-              aria-describedby={describedBy("email")}
-              className={inputClasses}
+              {...fieldProps("email")}
             />
           </Field>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <Field id="website" label="Company website" required error={errors.website}>
-            <input
-              id="website"
-              type="text"
-              inputMode="url"
-              autoComplete="url"
-              placeholder="yourmsp.com"
-              value={form.website}
-              onChange={(e) => update("website", e.target.value)}
-              aria-required="true"
-              aria-invalid={!!errors.website}
-              aria-describedby={describedBy("website")}
-              className={inputClasses}
-            />
-          </Field>
-          <Field id="metro" label="Metro" hint="We'll check it's still open" error={errors.metro}>
-            <input
-              id="metro"
-              type="text"
-              autoComplete="address-level2"
-              value={form.metro}
-              onChange={(e) => update("metro", e.target.value)}
-              aria-describedby={describedBy("metro", true)}
-              className={inputClasses}
-            />
-          </Field>
-        </div>
+        <Field id="company" label="Company" error={errors.company}>
+          <input
+            type="text"
+            autoComplete="organization"
+            onChange={(e) => update("company", e.target.value)}
+            {...fieldProps("company")}
+          />
+        </Field>
 
-        <Field id="question" label="Question" required error={errors.question}>
+        <Field id="question" label="Question" error={errors.question}>
           <textarea
-            id="question"
             rows={5}
-            value={form.question}
             onChange={(e) => update("question", e.target.value)}
-            aria-required="true"
-            aria-invalid={!!errors.question}
-            aria-describedby={describedBy("question")}
+            {...fieldProps("question")}
             className={cn(inputClasses, "resize-y")}
           />
         </Field>
 
+        {/* Honeypot (spam protection). Off-screen, skipped by Tab and screen readers. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="fax">Leave this field empty</label>
+          <input
+            id="fax"
+            name="fax"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          We only use your details to answer your question. See our{" "}
+          We use your name, email, company, and question only to reply to you. We won't add you
+          to a mailing list. See our{" "}
           <Link
             to="/privacy"
-            className="text-blue-600 underline underline-offset-2 hover:text-blue-500 dark:hover:text-blue-300 dark:text-blue-400"
+            className="text-blue-700 underline underline-offset-2 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
           >
             Privacy Policy
           </Link>

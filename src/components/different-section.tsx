@@ -11,7 +11,7 @@ const differences = [
     icon: Radar,
     title: "Signal-based targeting",
     description:
-      "We only email local businesses showing a public reason to talk: gaps in their public email security records, hiring for in-house IT, new offices, or headcount growth.",
+      "We only email businesses showing a public reason to talk: new offices and new construction, build-outs and move-ins, hiring, expansion, and businesses outgrowing their current setup.",
   },
   {
     icon: RefreshCw,
@@ -22,7 +22,7 @@ const differences = [
     icon: FileText,
     title: "Meeting Brief",
     description:
-      "Before every call, a one-page brief: company size, email provider, email security gaps, the signal that triggered outreach, their exact reply, and suggested opening questions.",
+      "Before every call, a one-page brief: company size, the signal that triggered outreach, relevant public details about the business, their exact reply, and suggested opening questions.",
   },
   {
     icon: ShieldCheck,
@@ -38,9 +38,9 @@ const differences = [
   },
   {
     icon: MapPin,
-    title: "One MSP per metro",
+    title: "One client per niche per metro",
     description:
-      "We never work with your local competitor. Once we partner with you, your metro is yours.",
+      "We never work with your local competitor. An MSP and a security integrator in the same city can both be clients, but never two of the same kind.",
   },
 ]
 
@@ -50,7 +50,7 @@ export function DifferentSection() {
       <SectionHeading
         id="different-heading"
         eyebrow={`Why ${site.name}`}
-        title="Built for MSPs, not bolted on"
+        title="Built for MSPs and security integrators"
         description="Six commitments built into every engagement."
       />
       <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:gap-6 lg:grid-cols-3">

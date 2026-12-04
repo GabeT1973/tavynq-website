@@ -7,6 +7,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const RESEND_ENDPOINT = "https://api.resend.com/emails"
 const FROM_ADDRESS = "SignalFill Website <website@notify.signalfill.com>"
 const DEFAULT_TO = "gabe@signalfill.com"
+// Keep in sync with MAX_LENGTH in src/pages/contact.tsx.
+const MAX_LENGTH = { name: 100, email: 254, company: 150, question: 5000 } as const
+
+// Collapse line breaks and runs of whitespace (used for the email subject line).
+function oneLine(value: string) {
+  return value.replace(/\s+/g, " ").trim()
+}
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0
@@ -34,15 +41,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "Invalid request." })
   }
 
-  const { name, email, website, metro, question } = body
+  const { name, email, company, question, fax } = body
+
+  // Honeypot: the "fax" field is hidden from people, so anything in it is a bot. Pretend it
+  // worked so the bot moves on, but send nothing.
+  if (isNonEmptyString(fax)) {
+    return res.status(200).json({ success: true })
+  }
 
   if (
     !isNonEmptyString(name) ||
     !isNonEmptyString(email) ||
-    !isNonEmptyString(website) ||
+    !isNonEmptyString(company) ||
     !isNonEmptyString(question)
   ) {
     return res.status(400).json({ error: "Please fill in all required fields." })
+  }
+
+  if (
+    name.length > MAX_LENGTH.name ||
+    email.length > MAX_LENGTH.email ||
+    company.length > MAX_LENGTH.company ||
+    question.length > MAX_LENGTH.question
+  ) {
+    return res.status(400).json({ error: "One of the fields is too long. Please shorten it." })
   }
 
   if (!EMAIL_PATTERN.test(email)) {
@@ -56,8 +78,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({ error: "Email service is not configured." })
   }
 
-  const metroText = isNonEmptyString(metro) ? metro : "Not provided"
-
   try {
     const response = await fetch(RESEND_ENDPOINT, {
       method: "POST",
@@ -68,15 +88,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       body: JSON.stringify({
         from: FROM_ADDRESS,
         to: CONTACT_TO_EMAIL || DEFAULT_TO,
-        reply_to: email,
-        subject: `New question from ${name} (${website})`,
+        reply_to: email.trim(),
+        subject: `New question from ${oneLine(name)} (${oneLine(company)})`,
         text: [
           "New question from the signalfill.com contact page.",
           "",
           `Name: ${name}`,
           `Email: ${email}`,
-          `Website: ${website}`,
-          `Metro: ${metroText}`,
+          `Company: ${company}`,
           "",
           "Question:",
           question,

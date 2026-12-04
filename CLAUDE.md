@@ -20,13 +20,29 @@ you're doing in plain English.
   email to book qualified sales calls for B2B
   businesses. We use the same system to win our
   own clients, which proves it works.
-- Niche: managed IT service providers (MSPs).
-  We email local businesses on the MSP's behalf.
+- Niches (two since 2026-12-03, same service,
+  price, and process for both):
+  1. Managed IT service providers (MSPs).
+     Signals: new office, new hires, compliance
+     pressure, businesses outgrowing their IT.
+  2. Commercial security integrators (access
+     control, video surveillance, intrusion,
+     often fire alarm and monitoring). Signals:
+     new commercial construction, tenant
+     build-outs and move-ins, businesses
+     expanding or adding locations. Value point:
+     a new commercial account often means a
+     sizable install plus years of monitoring
+     and service.
+  We email businesses on the client's behalf.
   No trades or homeowner-facing niches.
-- Offer: "Qualified sales calls for MSPs, without
-  relying on referrals." We email local
+- Offer: "Qualified sales calls for MSPs and
+  commercial security integrators." We email
   businesses with a real reason to talk.
   Delivered via the SignalFill Pipeline System.
+  Each niche has its own page (/msp, /security);
+  everything else on the site is shared and
+  must read correctly for both.
 - Pricing model (changed 2026-10-11): flat
   monthly retainer. NOT pay-per-call - never
   write setup fees, per-call billing, or "only
@@ -46,8 +62,24 @@ you're doing in plain English.
   tailored on the strategy call. "Qualified
   call" is defined in writing as what we target;
   bad-fit calls and no-shows are replaced at no
-  extra cost (a replacement, not a call quota -
-  no guaranteed number of calls).
+  extra cost (a replacement, not a call quota).
+- Results guarantee (added 2026-12-03, the ONLY
+  results promise): "If we don't book at least
+  3 qualified meetings in your first 60
+  days of sending, your next month is free."
+  60 days start at the first outreach email
+  sent; qualified meeting = decision-maker at an
+  ICP-matching business who attends (no-shows
+  and bad fits don't count, they're replaced);
+  only if the client approves copy within 3
+  business days and responds to booked meetings
+  within 1 business day; remedy = one month
+  credit on the next invoice, not cash, once per
+  client. Shown on pricing + both niche pages
+  (always with its conditions line) and in the
+  Terms. Never call it "risk-free" or "100%
+  guaranteed". Values in site.resultsGuarantee
+  (minMeetings set to 3 by Gabe on 2026-12-03).
 - Edge: signal-based targeting (public signals
   only, never scan anyone's systems), Bad-Fit
   Replacement (24h to flag a call; flagged calls
@@ -55,10 +87,19 @@ you're doing in plain English.
   a one-page Meeting Brief before every call,
   email only with client approval of every
   message, client owns domains/lists/copy, one
-  MSP per metro, replies within minutes.
+  client per niche per metro (an MSP and a
+  security integrator in the same city can both
+  be clients), fast replies to interested
+  prospects (don't promise "within minutes" on
+  the site until the n8n reply agent is live).
 - Site copy: no statistics, reply rates, or
   results claims until we have real data. No
-  compliance deadline claims (CMMC, HIPAA).
+  compliance deadline claims (CMMC, HIPAA). No
+  absolute promises ("never at risk", "calls
+  from week 4") - say what we aim for.
+- Public business details: "SignalFill",
+  gabe@signalfill.com, "Based in Florida". NEVER
+  a street address on the site or in the repo.
 
 ## How the business runs
 Funnel: cold email > reply > video (VSL) > book
@@ -127,7 +168,9 @@ address) live in ONE config file.
 
 ## Stack
 - Framework: React 19 + TypeScript SPA, built with Vite 8. Routing via `react-router-dom` v7
-  (routes in `src/App.tsx`: `/`, `/contact`, `/privacy`, `/terms`, plus a `*` 404 page).
+  (routes in `src/App.tsx`: `/`, `/msp`, `/security`, `/contact`, `/privacy`, `/terms`,
+  `/cookies`, plus a `*` 404 page). `/msp` and `/security` are one component
+  (`src/pages/niche.tsx`) fed by `site.niches` in the config.
 - Styling: Tailwind CSS v4 (via `@tailwindcss/vite`, no tailwind.config — theme lives in
   `src/index.css`), shadcn/ui components (`src/components/ui`, config in `components.json`),
   Radix UI, lucide-react icons, Geist font. Light/dark theme in `src/lib/theme.tsx`.
@@ -140,8 +183,11 @@ address) live in ONE config file.
   Env vars: `RESEND_API_KEY` (required), `CONTACT_TO_EMAIL` (optional, defaults to
   gabe@signalfill.com; not currently set in Vercel, so the code default is what counts).
   `notify.signalfill.com` must stay verified in Resend.
-- SEO note: it's a client-rendered SPA — page titles/meta are set at runtime by `usePageMeta`;
-  `index.html` holds the default title/meta crawlers see first.
+- SEO note: it's a client-rendered SPA. Every page's title + description lives in
+  `site.seo.pages` (config). At build time `vite.config.ts` also writes `dist/<route>/index.html`
+  per route with that page's own title/description/canonical/og tags, so crawlers that don't
+  run JS see the right tags; `usePageMeta` sets the same values at runtime. New indexable
+  route = add it to `site.seo.pages` and `public/sitemap.xml`.
 - Deploy: Vercel, auto-deploys from `main`. `vercel.json` rewrites every non-`/api/` path to
   `index.html` for client-side routing.
 
@@ -581,3 +627,74 @@ In Git Bash, don't pass `/path` style args to node scripts - MSYS rewrites them 
   `ResultsSection` slot - those are about future proof, not the old offer.
 - Checks: build + lint clean (2 pre-existing warnings), overflow 48/48, pricing screenshotted at
   1280 and 390 in both themes.
+
+# Where we left off (2026-12-03, two niches + legal/a11y audit)
+
+**Branch `two-niches-legal-audit`, merged to `main` and deployed 2026-12-03.**
+
+Job 1 - second audience (commercial security integrators):
+- Config: `site.niches` (msp, security: nav label, card text, hero, who-for, signals, value
+  point, example email, approvals, SEO), `site.nicheList`, `site.exclusivity`,
+  `site.seo.pages`. `displayLocation` is now "Based in Florida".
+- Homepage hero covers both; `audience-cards.tsx` (For MSPs / For Security Integrators) sits
+  right under it. All shared sections reworded niche-neutral.
+- Header: "Who we help" disclosure dropdown (Escape returns focus, outside click, focus-out and
+  navigation all close it); mobile menu has it as an expandable item. Desktop nav now starts
+  at `lg` (1024px) instead of `md`: with 5 items it needs ~805px of row and 768px only has 704.
+- `SiteLayout` scrolls to top on route change (was missing - footer links from the bottom of
+  the homepage landed mid-page).
+- Niche page "Book a call" scrolls to the same `#book` Calendly section and focuses it.
+- JSON-LD: one `Service` per niche, Organization has region-only address (FL, US).
+- OG image regenerated (`node scripts/render-og-image.mjs`, puppeteer, replaces the msedge CLI).
+
+Job 2 - audit:
+- New `/cookies` page; Privacy rewritten (embeds, CAN-SPAM section); Terms got a
+  "Billing and Cancellation" section (TODO comment for Gabe's review) and per-niche
+  exclusivity. All three carry a "DRAFT pending attorney review" TODO, last updated 2026-12-03.
+- Contact form: name, work email, company, question only (website + metro removed), honeypot
+  field `fax` (API returns fake success and sends nothing), server-side length limits, subject
+  line stripped of newlines, focus moves to the first invalid field.
+- Claims softened: "within minutes" -> "fast/prompt", "never at risk" -> "kept separate",
+  "calls usually from week 4" -> "we plan for week 4 / campaigns go live".
+- Contrast: hero gradient end `sky-500` -> `sky-600` (light), timeline circles from blue-600,
+  "·" separators darker. Removed unused Vite template assets (`public/icons.svg`,
+  `src/assets/vite.svg`).
+- **Calendly decision (Gabe, 2026-12-03): keep the embed exactly as is** - auto-loads on
+  scroll, `hide_gdpr_banner=1` kept, no click-to-load, no banner. Measured on the live site:
+  with that param, Calendly's iframe loads Google Analytics, GTM, Meta Pixel, Segment, Sprig,
+  Braze without consent; without it, Calendly shows its own cookie settings and none of those
+  load. Calendly's docs say hiding the banner makes the site owner responsible for consent.
+  The Cookie Policy and Privacy Policy disclose all of it. Revisit if EU/California traffic
+  matters.
+- Old street address is still in git HISTORY (commits 1ece1af, 20c9155) - removing it needs a
+  history rewrite + force push; not done, Gabe to decide.
+
+Checks run: build + lint (2 pre-existing warnings), axe-core WCAG 2.1 AA on 8 pages x light/dark
+x 390/1280 (0 violations), pixel-sampled contrast on 226 text elements (0 failures), overflow
+84/84, 30 interaction checks (dropdown/menu/keyboard/form), link crawl (no broken links).
+Testing gotchas: Tailwind v4 computed colors are `oklch()`, and puppeteer `screenshot({clip})`
+is document-relative - add `scrollY` after scrolling.
+
+# Where we left off (2026-12-03, navigation pass + results guarantee)
+
+Same branch (`two-niches-legal-audit`). Merged to `main` and deployed 2026-12-03 after Gabe
+approved the preview and set the guarantee minimum to 3.
+- Navigation: anchors clear the sticky header (`scroll-margin-top` 5.5rem; it was 4px under on
+  desktop). 44px header buttons below `lg`; header "Book a call" shows from 400px (at 380px it
+  wrapped the header to two rows). Desktop "Who we help" also opens on mouse hover (200ms grace
+  on leave; a click after hover pins it open). Mobile menu has "Ask it here" -> /contact.
+- `SectionLink` (src/components/section-link.tsx): homepage-section link usable from any page,
+  respects ctrl/cmd-click. Header + footer use it.
+- `BackToTop` (layout): shows after 1.5 screens, hides only while the Calendly calendar is under
+  its corner, moves focus to the header home link.
+- Footer: one "Footer" nav with three headed groups (Who we help / Explore / Legal), ~40px tap
+  targets on phones. Don't use `display: contents` on the nav (landmark can drop in Safari).
+- Legal pages: "On this page" list from LegalSection titles - sticky sidebar with scrollspy on
+  `lg+`, collapsible <details> below. Section ids = slugified titles (Terms guarantee anchor is
+  `/terms#results-guarantee`). SiteLayout now scrolls to any #hash on route change, any page.
+- Niche heroes link to the other niche ("Not an MSP? ...").
+- Results guarantee: `src/components/results-guarantee.tsx` (pricing + niche pages), Terms
+  "Results Guarantee" section; Terms "No Guarantee of Results" renamed "Outreach Results" and
+  carves the guarantee out.
+- Checks: build/lint (2 pre-existing warnings), overflow 84/84, axe 0 violations, pixel contrast
+  242 elements 0 failures, ~40 interaction checks.

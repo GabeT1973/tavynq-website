@@ -15,6 +15,20 @@ function setMeta(name: string, content: string | null) {
   tag.content = content
 }
 
+function setProperty(property: string, content: string) {
+  const tag = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)
+  if (tag) tag.content = content
+}
+
+// Mirrors title/description/url onto the Open Graph + Twitter tags that index.html already has.
+function setSocial(title: string, description: string, url: string) {
+  setProperty("og:title", title)
+  setProperty("og:description", description)
+  setProperty("og:url", url)
+  setMeta("twitter:title", title)
+  setMeta("twitter:description", description)
+}
+
 function setCanonical(href: string) {
   let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
   if (!link) {
@@ -40,15 +54,18 @@ export function usePageMeta(title: string, description: string, options: PageMet
     const previousCanonical =
       document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? `${site.url}/`
 
+    const url = `${site.url}${window.location.pathname}`
     document.title = title
     setMeta("description", description)
-    setCanonical(`${site.url}${window.location.pathname}`)
+    setCanonical(url)
+    setSocial(title, description, url)
     if (noindex) setMeta("robots", "noindex")
 
     return () => {
       document.title = previousTitle
       setMeta("description", previousDescription)
       setCanonical(previousCanonical)
+      setSocial(previousTitle, previousDescription, previousCanonical)
       if (noindex) setMeta("robots", null)
     }
   }, [title, description, noindex])
