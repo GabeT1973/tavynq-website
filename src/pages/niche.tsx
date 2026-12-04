@@ -18,6 +18,7 @@ import { FinalCta } from "@/components/final-cta"
 import { Reveal } from "@/components/reveal"
 import { Section } from "@/components/section"
 import { SectionHeading } from "@/components/section-heading"
+import { ResultsGuarantee } from "@/components/results-guarantee"
 import { HeroSection } from "@/components/ui/hero-section-dark"
 import { formatUsd, site, type NicheId } from "@/config/site"
 import { scrollToId } from "@/lib/scroll"
@@ -106,6 +107,7 @@ export function NichePage({ nicheId }: { nicheId: NicheId }) {
         <p className="text-sm text-gray-600 dark:text-gray-400">
           Email only, no cold callers. You approve every message. One {niche.singular} per metro.
         </p>
+        <OtherNicheLink current={nicheId} />
       </HeroSection>
 
       <Section id="who" labelledBy="who-heading">
@@ -275,9 +277,30 @@ export function NichePage({ nicheId }: { nicheId: NicheId }) {
             </Link>
           </div>
         </Reveal>
+        <Reveal className="mx-auto mt-6 max-w-4xl">
+          <ResultsGuarantee />
+        </Reveal>
       </Section>
 
       <FinalCta />
     </>
+  )
+}
+
+// Small cross-link so a visitor who landed on the wrong niche page can switch in one tap.
+function OtherNicheLink({ current }: { current: NicheId }) {
+  const here = site.niches[current]
+  const other = site.nicheList.find((niche) => niche.id !== current)!
+  return (
+    <p className="text-sm text-gray-600 dark:text-gray-400">
+      Not {here.singular.startsWith("MSP") ? "an" : "a"} {here.singular}?{" "}
+      <Link
+        to={other.path}
+        className="inline-flex items-center gap-1 py-2 font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+      >
+        See how it works for {other.short}
+        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+      </Link>
+    </p>
   )
 }

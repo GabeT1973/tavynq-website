@@ -208,6 +208,18 @@ export const site = {
       "Covering multiple metros, committing to a longer term, or prefer quarterly or annual billing? We'll tailor your rate on the strategy call.",
   },
 
+  // Results guarantee (pricing section, both niche pages, Terms). The conditions line under it
+  // on the site is required: a guarantee's material conditions should sit next to the claim.
+  // Never call it "risk-free" or "100% guaranteed".
+  resultsGuarantee: {
+    // TODO(Gabe): replace "[NUMBER]" with the real minimum (e.g. 3) before merging.
+    minMeetings: "[NUMBER]",
+    // Counted from the date the first outreach email is sent, not the signup date.
+    days: 60,
+    copyApprovalBusinessDays: 3,
+    meetingResponseBusinessDays: 1,
+  },
+
   // Exclusivity, in plain words (homepage, FAQ, niche pages, Terms).
   exclusivity:
     "One client per niche per metro. An MSP and a security integrator in the same city can both work with us, but never two of the same kind.",

@@ -1,9 +1,11 @@
 // TODO(legal): DRAFT pending attorney review. Do not treat as final legal advice.
 import { LegalEmailLink, LegalList, LegalPage, LegalSection } from "@/components/legal-page"
+import { guaranteeText } from "@/components/results-guarantee"
 import { site } from "@/config/site"
 import { usePageMeta } from "@/lib/use-page-meta"
 
 const strong = "font-medium text-gray-900 dark:text-white"
+const g = site.resultsGuarantee
 
 export function Terms() {
   usePageMeta(site.seo.pages["/terms"].title, site.seo.pages["/terms"].description)
@@ -40,19 +42,49 @@ export function Terms() {
         </p>
       </LegalSection>
 
-      <LegalSection title="No Guarantee of Results">
+      <LegalSection title="Outreach Results">
         <p>
           Outreach results depend on many things outside our control, including your market,
-          offer, pricing, reputation, and how you run sales calls. We do not guarantee any
-          number of replies, meetings, or qualified calls, any closed deals, or any revenue.
+          offer, pricing, reputation, and how you run sales calls. Except for the Results
+          Guarantee below, we do not guarantee any number of replies, meetings, or qualified
+          calls, any closed deals, or any revenue.
         </p>
         <p>
           Any estimates, targets, examples, projections, or calculator outputs we share, on
           this site, on a call, or in writing, are illustrations only, not promises. Where we
           offer to replace a bad-fit call or a no-show, it means we'll work to book another
-          call in its place at no extra cost. It isn't a commitment to deliver a set number of
-          calls.
+          call in its place at no extra cost. Outside the Results Guarantee, it isn't a commitment
+          to deliver a set number of calls.
         </p>
+      </LegalSection>
+
+      {/* TODO(Gabe): fill in site.resultsGuarantee.minMeetings ("[NUMBER]") in
+          src/config/site.ts before merging, and review this section with the rest of the Terms. */}
+      <LegalSection title="Results Guarantee">
+        <p>{guaranteeText}</p>
+        <LegalList>
+          <li>
+            <strong className={strong}>When the {g.days} days start.</strong> The {g.days}-day
+            period starts on the date the first outreach email for your campaign is sent, not
+            your signup date. Setup and inbox warmup take 2-3 weeks before that.
+          </li>
+          <li>
+            <strong className={strong}>What counts as a qualified meeting.</strong> A scheduled
+            call with a decision-maker at a business that matches the target profile agreed in
+            your client agreement, who attends the call. No-shows and bad-fit meetings don't
+            count toward the guarantee; they're replaced at no extra cost, as described above.
+          </li>
+          <li>
+            <strong className={strong}>Your part.</strong> The guarantee applies only if you
+            approve email copy within {g.copyApprovalBusinessDays} business days of receiving it
+            and respond to booked meetings within {g.meetingResponseBusinessDays} business day.
+          </li>
+          <li>
+            <strong className={strong}>The remedy.</strong> If the guarantee applies and isn't
+            met, you get one free month of service, as a credit on your next invoice. It is not
+            a cash refund. Each client can receive the guarantee once.
+          </li>
+        </LegalList>
       </LegalSection>
 
       {/* TODO(Gabe): review this Billing and Cancellation section before relying on it. It

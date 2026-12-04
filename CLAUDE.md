@@ -62,8 +62,25 @@ you're doing in plain English.
   tailored on the strategy call. "Qualified
   call" is defined in writing as what we target;
   bad-fit calls and no-shows are replaced at no
-  extra cost (a replacement, not a call quota -
-  no guaranteed number of calls).
+  extra cost (a replacement, not a call quota).
+- Results guarantee (added 2026-12-03, the ONLY
+  results promise): "If we don't book at least
+  [NUMBER] qualified meetings in your first 60
+  days of sending, your next month is free."
+  60 days start at the first outreach email
+  sent; qualified meeting = decision-maker at an
+  ICP-matching business who attends (no-shows
+  and bad fits don't count, they're replaced);
+  only if the client approves copy within 3
+  business days and responds to booked meetings
+  within 1 business day; remedy = one month
+  credit on the next invoice, not cash, once per
+  client. Shown on pricing + both niche pages
+  (always with its conditions line) and in the
+  Terms. Never call it "risk-free" or "100%
+  guaranteed". Values in site.resultsGuarantee;
+  minMeetings is still "[NUMBER]" - Gabe fills
+  it in before merging.
 - Edge: signal-based targeting (public signals
   only, never scan anyone's systems), Bad-Fit
   Replacement (24h to flag a call; flagged calls
@@ -658,3 +675,26 @@ x 390/1280 (0 violations), pixel-sampled contrast on 226 text elements (0 failur
 84/84, 30 interaction checks (dropdown/menu/keyboard/form), link crawl (no broken links).
 Testing gotchas: Tailwind v4 computed colors are `oklch()`, and puppeteer `screenshot({clip})`
 is document-relative - add `scrollY` after scrolling.
+
+# Where we left off (2026-12-03, navigation pass + results guarantee)
+
+Same branch (`two-niches-legal-audit`), not merged.
+- Navigation: anchors clear the sticky header (`scroll-margin-top` 5.5rem; it was 4px under on
+  desktop). 44px header buttons below `lg`; header "Book a call" shows from 400px (at 380px it
+  wrapped the header to two rows). Desktop "Who we help" also opens on mouse hover (200ms grace
+  on leave; a click after hover pins it open). Mobile menu has "Ask it here" -> /contact.
+- `SectionLink` (src/components/section-link.tsx): homepage-section link usable from any page,
+  respects ctrl/cmd-click. Header + footer use it.
+- `BackToTop` (layout): shows after 1.5 screens, hides only while the Calendly calendar is under
+  its corner, moves focus to the header home link.
+- Footer: one "Footer" nav with three headed groups (Who we help / Explore / Legal), ~40px tap
+  targets on phones. Don't use `display: contents` on the nav (landmark can drop in Safari).
+- Legal pages: "On this page" list from LegalSection titles - sticky sidebar with scrollspy on
+  `lg+`, collapsible <details> below. Section ids = slugified titles (Terms guarantee anchor is
+  `/terms#results-guarantee`). SiteLayout now scrolls to any #hash on route change, any page.
+- Niche heroes link to the other niche ("Not an MSP? ...").
+- Results guarantee: `src/components/results-guarantee.tsx` (pricing + niche pages), Terms
+  "Results Guarantee" section; Terms "No Guarantee of Results" renamed "Outreach Results" and
+  carves the guarantee out.
+- Checks: build/lint (2 pre-existing warnings), overflow 84/84, axe 0 violations, pixel contrast
+  242 elements 0 failures, ~40 interaction checks.
